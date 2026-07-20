@@ -1,8 +1,8 @@
-# Sistema de Restaurante - Semana 8
+# Sistema de Restaurante 
 
 ## Datos del estudiante
 
-*Nombre:* Javier Garcia
+*Nombre:* Bonner Javier García Guanga.
 
 ---
 
