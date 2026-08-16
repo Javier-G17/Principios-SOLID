@@ -78,9 +78,7 @@ def solicitar_correo() -> str:
         return correo
 
 
-def registrar_producto(
-    restaurante: Restaurante,
-) -> None:
+def registrar_producto(restaurante: Restaurante) -> None:
 
     print("\n--- REGISTRO DE PRODUCTO ---")
 
@@ -91,16 +89,10 @@ def registrar_producto(
         precio=solicitar_precio(),
     )
 
-    print(
-        restaurante.registrar_producto(
-            producto
-        )
-    )
+    print(restaurante.registrar_producto(producto))
 
 
-def registrar_bebida(
-    restaurante: Restaurante,
-) -> None:
+def registrar_bebida(restaurante: Restaurante) -> None:
 
     print("\n--- REGISTRO DE BEBIDA ---")
 
@@ -114,47 +106,29 @@ def registrar_bebida(
         ),
     )
 
-    print(
-        restaurante.registrar_producto(
-            bebida
-        )
-    )
+    print(restaurante.registrar_producto(bebida))
 
 
-def registrar_cliente(
-    restaurante: Restaurante,
-) -> None:
+def registrar_cliente(restaurante: Restaurante) -> None:
 
     print("\n--- REGISTRO DE CLIENTE ---")
 
     cliente = Cliente(
-        identificacion=solicitar_texto(
-            "Identificación: "
-        ),
-        nombre=solicitar_texto(
-            "Nombre: "
-        ),
+        identificacion=solicitar_texto("Identificación: "),
+        nombre=solicitar_texto("Nombre: "),
         correo=solicitar_correo(),
     )
 
-    print(
-        restaurante.registrar_cliente(
-            cliente
-        )
-    )
+    print(restaurante.registrar_cliente(cliente))
 
 
-def mostrar_productos(
-    restaurante: Restaurante,
-) -> None:
+def mostrar_productos(restaurante: Restaurante) -> None:
 
     productos = restaurante.listar_productos()
 
     if not productos:
 
-        print(
-            "\nNo existen productos registrados."
-        )
+        print("\nNo existen productos registrados.")
 
         return
 
@@ -164,17 +138,13 @@ def mostrar_productos(
         print(producto)
 
 
-def mostrar_clientes(
-    restaurante: Restaurante,
-) -> None:
+def mostrar_clientes(restaurante: Restaurante) -> None:
 
     clientes = restaurante.listar_clientes()
 
     if not clientes:
 
-        print(
-            "\nNo existen clientes registrados."
-        )
+        print("\nNo existen clientes registrados.")
 
         return
 
@@ -199,54 +169,37 @@ def ejecutar_sistema() -> None:
 
         mostrar_menu()
 
-        opcion = input(
-            "\nSeleccione una opción: "
-        ).strip()
+        opcion = input("\nSeleccione una opción: ").strip()
 
         if opcion == "1":
 
-            registrar_producto(
-                restaurante
-            )
+            registrar_producto(restaurante)
 
         elif opcion == "2":
 
-            registrar_bebida(
-                restaurante
-            )
+            registrar_bebida(restaurante)
 
         elif opcion == "3":
 
-            registrar_cliente(
-                restaurante
-            )
+            registrar_cliente(restaurante)
 
         elif opcion == "4":
 
-            mostrar_productos(
-                restaurante
-            )
+            mostrar_productos(restaurante)
 
         elif opcion == "5":
 
-            mostrar_clientes(
-                restaurante
-            )
+            mostrar_clientes(restaurante)
 
         elif opcion == "6":
 
-            print(
-                "\nPrograma finalizado."
-            )
+            print("\nPrograma finalizado.")
 
             break
 
         else:
 
-            print(
-                "\nSeleccione una opción válida."
-            )
-
+            print("\nSeleccione una opción válida.")
 
 if __name__ == "__main__":
     ejecutar_sistema()
