@@ -24,8 +24,9 @@ def mostrar_menu() -> None:
 
 def solicitar_texto(mensaje: str) -> str:
     """
-    Solicita un texto obligatorio.
+    Solicita un dato obligatorio.
     """
+
     while True:
 
         valor = input(mensaje).strip()
@@ -34,6 +35,7 @@ def solicitar_texto(mensaje: str) -> str:
             return valor
 
         print("Este campo es obligatorio.")
+
 
 def solicitar_precio() -> float:
     """
@@ -53,7 +55,7 @@ def solicitar_precio() -> float:
 
         except ValueError:
 
-            print("Ingrese un valor numérico válido.")
+            print("Ingrese un número válido.")
 
 
 def solicitar_correo() -> str:
@@ -66,108 +68,129 @@ def solicitar_correo() -> str:
         correo = input("Correo: ").strip()
 
         if not correo:
-
             print("El correo es obligatorio.")
-
             continue
 
-        if "@" not in correo or "." not in correo:
-
+        if "@" not in correo:
             print("Ingrese un correo válido.")
-
             continue
 
         return correo
 
 
-def registrar_producto(restaurante: Restaurante,) -> None:
+def registrar_producto(
+    restaurante: Restaurante,
+) -> None:
 
     print("\n--- REGISTRO DE PRODUCTO ---")
 
-    codigo = solicitar_texto("Código: ")
-    nombre = solicitar_texto("Nombre: ")
-    categoria = solicitar_texto("Categoría: ")
-    precio = solicitar_precio()
+    producto = Producto(
+        codigo=solicitar_texto("Código: "),
+        nombre=solicitar_texto("Nombre: "),
+        categoria=solicitar_texto("Categoría: "),
+        precio=solicitar_precio(),
+    )
 
-    producto = Producto(codigo, nombre, categoria, precio)
+    print(
+        restaurante.registrar_producto(
+            producto
+        )
+    )
 
-    resultado = restaurante.registrar_producto(producto)
 
-    print(resultado)
-
-
-def registrar_bebida(restaurante: Restaurante) -> None:
+def registrar_bebida(
+    restaurante: Restaurante,
+) -> None:
 
     print("\n--- REGISTRO DE BEBIDA ---")
 
-    codigo = solicitar_texto("Código: ")
-    nombre = solicitar_texto("Nombre: ")
-    categoria = solicitar_texto("Categoría: ")
-    precio = solicitar_precio()
+    bebida = Bebida(
+        codigo=solicitar_texto("Código: "),
+        nombre=solicitar_texto("Nombre: "),
+        categoria=solicitar_texto("Categoría: "),
+        precio=solicitar_precio(),
+        presentacion=solicitar_texto(
+            "Presentación: "
+        ),
+    )
 
-    presentacion = solicitar_texto("Presentación: ")
-
-    bebida = Bebida(codigo, nombre, categoria, precio, presentacion)
-
-    resultado = restaurante.registrar_producto(bebida)
-
-    print(resultado)
+    print(
+        restaurante.registrar_producto(
+            bebida
+        )
+    )
 
 
-def registrar_cliente(restaurante: Restaurante) -> None:
+def registrar_cliente(
+    restaurante: Restaurante,
+) -> None:
 
     print("\n--- REGISTRO DE CLIENTE ---")
 
-    identificacion = solicitar_texto("Identificación: ")
+    cliente = Cliente(
+        identificacion=solicitar_texto(
+            "Identificación: "
+        ),
+        nombre=solicitar_texto(
+            "Nombre: "
+        ),
+        correo=solicitar_correo(),
+    )
 
-    nombre = solicitar_texto("Nombre: ")
-
-    correo = solicitar_correo()
-
-    cliente = Cliente(identificacion, nombre, correo)
-
-    resultado = restaurante.registrar_cliente(cliente)
-
-    print(resultado)
+    print(
+        restaurante.registrar_cliente(
+            cliente
+        )
+    )
 
 
-def listar_productos(restaurante: Restaurante) -> None:
+def mostrar_productos(
+    restaurante: Restaurante,
+) -> None:
 
     productos = restaurante.listar_productos()
 
     if not productos:
 
-        print("\nNo existen productos registrados.")
+        print(
+            "\nNo existen productos registrados."
+        )
 
         return
 
     print("\n=== PRODUCTOS REGISTRADOS ===")
 
     for producto in productos:
-
         print(producto)
 
 
-def listar_clientes(restaurante: Restaurante) -> None:
+def mostrar_clientes(
+    restaurante: Restaurante,
+) -> None:
 
     clientes = restaurante.listar_clientes()
 
     if not clientes:
 
-        print("\nNo existen clientes registrados.")
+        print(
+            "\nNo existen clientes registrados."
+        )
 
         return
 
     print("\n=== CLIENTES REGISTRADOS ===")
 
     for cliente in clientes:
-
         print(cliente)
 
 
-def main() -> None:
+def ejecutar_sistema() -> None:
     """
-    Punto de entrada de la aplicación.
+    Coordina la interacción del usuario.
+
+    SRP:
+    main.py solamente coordina
+    las operaciones del sistema.
     """
 
     restaurante = Restaurante()
@@ -176,38 +199,54 @@ def main() -> None:
 
         mostrar_menu()
 
-        opcion = input("\nSeleccione una opción: ").strip()
+        opcion = input(
+            "\nSeleccione una opción: "
+        ).strip()
 
         if opcion == "1":
 
-            registrar_producto(restaurante)
+            registrar_producto(
+                restaurante
+            )
 
         elif opcion == "2":
 
-            registrar_bebida(restaurante)
+            registrar_bebida(
+                restaurante
+            )
 
         elif opcion == "3":
 
-            registrar_cliente(restaurante)
+            registrar_cliente(
+                restaurante
+            )
 
         elif opcion == "4":
 
-            listar_productos(restaurante)
+            mostrar_productos(
+                restaurante
+            )
 
         elif opcion == "5":
 
-            listar_clientes(restaurante)
+            mostrar_clientes(
+                restaurante
+            )
 
         elif opcion == "6":
 
-            print("\nPrograma finalizado.")
+            print(
+                "\nPrograma finalizado."
+            )
 
             break
 
         else:
 
-            print("\nSeleccione una opción válida.")
+            print(
+                "\nSeleccione una opción válida."
+            )
 
 
 if __name__ == "__main__":
-    main()
+    ejecutar_sistema()
